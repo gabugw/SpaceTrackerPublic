@@ -1,0 +1,58 @@
+export const PLANETS = [
+  {
+    name: "Mercury",
+    fact: "A year on Mercury is just 88 days long.",
+    radius: "2,440 km",
+    description: "The smallest planet and closest to the Sun.",
+    image: require("../assets/planets/mercury.png"),
+  },
+  {
+    name: "Venus",
+    fact: "Venus spins in the opposite direction to most planets.",
+    radius: "6,052 km",
+    description: "The hottest planet in the solar system.",
+    image: require("../assets/planets/venus.png"),
+  },
+  {
+    name: "Earth",
+    fact: "Earth is the only known planet with liquid water on the surface.",
+    radius: "6,371 km",
+    description: "Our home planet and the only known planet to harbor life.",
+    image: require("../assets/planets/earth.png"),
+  },
+  {
+    name: "Mars",
+    fact: "Mars has the tallest mountain in the solar system: Olympus Mons.",
+    radius: "3,390 km",
+    description: "Often called the Red Planet.",
+    image: require("../assets/planets/mars.png"),
+  },
+  {
+    name: "Jupiter",
+    fact: "Jupiter has more than 95 known moons.",
+    radius: "69,911 km",
+    description: "The largest planet in our solar system.",
+    image: require("../assets/planets/jupiter.png"),
+  },
+  {
+    name: "Saturn",
+    fact: "Saturn could float in water—it’s mostly made of gas.",
+    radius: "58,232 km",
+    description: "Famous for its stunning ring system.",
+    image: require("../assets/planets/saturn.png"),
+  },
+  {
+    name: "Uranus",
+    fact: "Uranus rotates on its side, unlike any other planet.",
+    radius: "25,362 km",
+    description: "An ice giant with a unique tilt.",
+    // image: require("../assets/planets/uranus.png"),
+  },
+  {
+    name: "Neptune",
+    fact: "Neptune has the strongest winds in the solar system.",
+    radius: "24,622 km",
+    description: "Cold, dark, and very far from the Sun.",
+    // image: require("../assets/planets/neptune.png"),
+  },
+];
