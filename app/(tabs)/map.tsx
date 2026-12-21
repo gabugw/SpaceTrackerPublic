@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -7,42 +7,21 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import * as Location from "expo-location";
 
 import WorldMap from "../../components/WorldMap";
 import { useISSPosition } from "../../hooks/useISSPosition";
-import { LatLon, milesBetween } from "../../utils/orbit";
+import { useISSDistance } from "../../hooks/useISSDistance";
+import { useUserLocation } from "../../hooks/useUserLocation";
 
 export default function MapScreen() {
   const { data, isLoading, isError } = useISSPosition();
-  const [user, setUser] = useState<LatLon | null>(null);
-  const [locating, setLocating] = useState(false);
-  const [locationError, setLocationError] = useState<string | null>(null);
+  const { user, locating, locationError, findUser } = useUserLocation();
+  const miles = useISSDistance(data, user);
 
   const iss = data && {
     lat: parseFloat(data.iss_position.latitude),
     lon: parseFloat(data.iss_position.longitude),
   };
-
-  const findUser = useCallback(async (ask: boolean) => {
-    setLocationError(null);
-    setLocating(true);
-    try {
-      const { status } = ask
-        ? await Location.requestForegroundPermissionsAsync()
-        : await Location.getForegroundPermissionsAsync();
-      if (status !== "granted") {
-        if (ask) setLocationError("Location is off. Allow it in Settings.");
-        return;
-      }
-      const { coords } = await Location.getCurrentPositionAsync({});
-      setUser({ lat: coords.latitude, lon: coords.longitude });
-    } catch {
-      if (ask) setLocationError("Couldn't find your location. Try again.");
-    } finally {
-      setLocating(false);
-    }
-  }, []);
 
   // Show the user straight away if they have already allowed location
   useEffect(() => {
@@ -76,9 +55,11 @@ export default function MapScreen() {
           <Text style={styles.legendText}>Next 45 min</Text>
         </View>
 
-        {iss && user ? (
+        {user ? (
           <Text style={styles.distance}>
-            {Math.round(milesBetween(user, iss)).toLocaleString()} miles from you
+            {miles === null
+              ? "Working out the distance..."
+              : `${miles.toLocaleString()} miles from you`}
           </Text>
         ) : (
           <Pressable

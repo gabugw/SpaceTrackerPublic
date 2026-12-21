@@ -1,5 +1,4 @@
 import { Tabs } from "expo-router";
-import { StyleSheet } from "react-native";
 
 export default function TabsLayout() {
   return (
@@ -14,7 +13,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Feed",
+          title: "Live",
         }}
       />
       <Tabs.Screen
@@ -24,7 +23,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="settings"
+        name="profile"
         options={{
           title: "Profile",
         }}
@@ -32,6 +31,3 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
-
-// TODO: Create styles your layout here
-const styles = StyleSheet.create({});

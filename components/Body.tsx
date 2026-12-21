@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import {
   View,
   Text,
@@ -13,195 +13,146 @@ import { ScrambleText } from "../utils/Animations";
 type SpaceProps = {
   isLoading: boolean;
   isError: boolean;
-  error?: Error | null;
-  position?: {
-    latitude: string;
-    longitude: string;
-  } | null;
-  timestamp?: Date | null;
-  handleHowClose: () => void;
-  closeError?: string | null;
-  closeLoading?: boolean;
+  position?: { latitude: string; longitude: string };
+  timestamp?: Date;
+  miles: number | null;
+  hasUser: boolean;
+  locating: boolean;
+  locationError: string | null;
+  onHowClose: () => void;
+  onOpenMap: () => void;
 };
 
 export default function Body({
   isLoading,
   isError,
-  error,
   position,
   timestamp,
-  handleHowClose,
-  closeError,
-  closeLoading = false,
+  miles,
+  hasUser,
+  locating,
+  locationError,
+  onHowClose,
+  onOpenMap,
 }: SpaceProps) {
-  const formattedCoords = position
-    ? `Lat: ${parseFloat(position.latitude).toFixed(4)} | Lon: ${parseFloat(
-        position.longitude
-      ).toFixed(4)}`
-    : "No location data";
-  return (
-    <View style={styles.shadowContainer}>
-      <BlurView intensity={2} tint="light" style={styles.card}>
-        <View style={styles.header}>
-          <Text style={styles.sectionHeader}>LIVE ORBIT UPDATES</Text>
-        </View>
-        <View style={styles.shadowContainer}>
-          <Image
-            source={require("../assets/thestation.jpg")}
-            style={styles.thestation}
-          />
-        </View>
-        {/* <Animated.View style={{ transform: [{ scale: pulse }] }}>
-        </Animated.View> */}
-        <View style={styles.issRow}>
-          <View style={{ flex: 1, marginHorizontal: 8 }}>
-            {isLoading && <ActivityIndicator />}
-            {isError && (
-              <Text style={styles.errorText}>
-                Error: {(error as Error).message}
-              </Text>
-            )}
-            {!isLoading && !isError && position && (
-              <>
-                <ScrambleText
-                  key={formattedCoords}
-                  text={formattedCoords}
-                  style={styles.locationText}
-                />
-                <Text style={styles.dataText}>
-                  Last updated: {timestamp?.toLocaleString()}
-                </Text>
-              </>
-            )}
-          </View>
-        </View>
+  const distance = miles === null ? null : `${miles.toLocaleString()} miles`;
 
-        {closeError && <Text style={styles.closeError}>{closeError}</Text>}
-        <TouchableOpacity
-          style={styles.button}
-          activeOpacity={0.8}
-          onPress={handleHowClose}
-          disabled={closeLoading}
-        >
-          <Text style={styles.buttonText}>
-            {closeLoading ? "Finding you..." : "How Close to Me?"}
+  return (
+    <View style={styles.shadow}>
+      <BlurView intensity={30} tint="dark" style={styles.card}>
+        <Text style={styles.sectionHeader}>LIVE ORBIT UPDATES</Text>
+        <Image
+          source={require("../assets/thestation.jpg")}
+          style={styles.station}
+        />
+
+        {distance && (
+          <View accessible accessibilityLabel={`${distance} from you right now`}>
+            <ScrambleText text={distance} style={styles.distance} />
+            <Text style={styles.distanceNote}>from you right now</Text>
+          </View>
+        )}
+
+        {isLoading && (
+          <View style={styles.loading}>
+            <ActivityIndicator color="#bfff00" />
+            <Text style={styles.dataText}>Finding the space station...</Text>
+          </View>
+        )}
+        {position && (
+          <View>
+            <Text style={styles.locationText}>
+              Lat: {parseFloat(position.latitude).toFixed(2)} | Lon:{" "}
+              {parseFloat(position.longitude).toFixed(2)}
+            </Text>
+            <Text style={styles.dataText}>
+              Updated {timestamp?.toLocaleTimeString()}
+            </Text>
+          </View>
+        )}
+        {isError && (
+          <Text style={styles.errorText}>
+            {position
+              ? "Can't update right now. Showing the last known position."
+              : "Can't reach the ISS feed. Trying again..."}
           </Text>
-        </TouchableOpacity>
+        )}
+
+        {locationError && <Text style={styles.errorText}>{locationError}</Text>}
+        {hasUser ? (
+          <TouchableOpacity
+            style={[styles.button, styles.mapButton]}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            onPress={onOpenMap}
+          >
+            <Text style={[styles.buttonText, styles.mapButtonText]}>
+              See it on the map
+            </Text>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity
+            style={styles.button}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            disabled={locating}
+            onPress={onHowClose}
+          >
+            <Text style={styles.buttonText}>
+              {locating ? "Finding you..." : "How Close to Me?"}
+            </Text>
+          </TouchableOpacity>
+        )}
       </BlurView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  thestation: {
-    width: "100%",
-    height: "auto",
-    aspectRatio: 1,
-    borderRadius: 10,
+  shadow: {
+    borderRadius: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
   },
   card: {
     borderRadius: 20,
-    padding: 16,
-    paddingHorizontal: 24,
+    padding: 24,
+    gap: 16,
     overflow: "hidden",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  issRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  issIconText: {
-    fontSize: 32,
-  },
-  buttonText: {
-    color: "#1e2304ff",
-    fontWeight: "600",
-    fontFamily: "SpaceMono-Regular",
-  },
-  button: {
-    backgroundColor: "rgba(195, 246, 42, 1)",
-    paddingVertical: 12,
-    borderRadius: 10,
-    marginVertical: 6,
-    marginBottom: 8,
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    elevation: 8, // Android shadow
-    padding: 20,
-  },
-  issIcon: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: "#081126",
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 12,
-  },
-  dataText: {
-    color: "#ffffffff",
-    fontSize: 8,
-    fontFamily: "SpaceMono-Regular",
-  },
-  cardTitle: {
-    color: "#f6f7fb",
-    fontWeight: "700",
-    margin: 6,
-    fontFamily: "SpaceMono-Bold",
-    fontSize: 20,
-    textAlign: "center",
-  },
-  errorText: { color: "#ffb3b3", marginTop: 8, fontFamily: "SpaceMono-Bold" },
-  closeError: {
-    color: "#ffffffff",
-    backgroundColor: "rgba(0, 0, 0, 0.7)",
-    borderRadius: 10,
-    overflow: "hidden",
-    padding: 10,
-    fontSize: 13,
-    textAlign: "center",
-    fontFamily: "SpaceMono-Regular",
-  },
-  shadowContainer: {
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    elevation: 8, // Android shadow
-    backgroundColor: "rgba(255, 255, 12, 0.1)",
-    borderRadius: 20,
-  },
-  header: {
-    marginHorizontal: 20,
-    width: "100%",
-    padding: 6,
-  },
-  title: {
-    color: "#bfff00ff",
-    fontSize: 100,
-    lineHeight: 110,
-    fontFamily: "SpaceMono-BoldItalic",
-    letterSpacing: -6,
-    includeFontPadding: false,
-  },
-  locationText: {
-    color: "#bfff00ff",
-    fontSize: 16,
-    marginTop: 12,
-    fontFamily: "SpaceMono-Italic",
-    lineHeight: 22,
-    letterSpacing: -1,
+    backgroundColor: "rgba(11, 18, 16, 0.8)",
   },
   sectionHeader: {
-    color: "#bfff00ff",
-    fontSize: 25,
-    marginTop: 4,
+    color: "#bfff00",
+    fontSize: 22,
     fontFamily: "SpaceMono-Bold",
     letterSpacing: -1,
   },
+  station: { width: "100%", height: 180, borderRadius: 10 },
+  distance: {
+    color: "#bfff00",
+    fontSize: 38,
+    lineHeight: 48,
+    fontFamily: "SpaceMono-Bold",
+    letterSpacing: -2,
+  },
+  distanceNote: { color: "#fff", fontSize: 16, fontFamily: "SpaceMono-Regular" },
+  loading: { flexDirection: "row", alignItems: "center", gap: 10 },
+  locationText: { color: "#fff", fontSize: 16, fontFamily: "SpaceMono-Bold" },
+  dataText: { color: "#c5cfca", fontSize: 13, fontFamily: "SpaceMono-Regular" },
+  errorText: { color: "#ffb3b3", fontSize: 13, fontFamily: "SpaceMono-Regular" },
+  button: {
+    backgroundColor: "#c3f62a",
+    borderRadius: 10,
+    padding: 16,
+    alignItems: "center",
+  },
+  buttonText: { color: "#1e2304", fontSize: 15, fontFamily: "SpaceMono-Bold" },
+  mapButton: {
+    backgroundColor: "transparent",
+    borderWidth: 1.5,
+    borderColor: "#bfff00",
+  },
+  mapButtonText: { color: "#bfff00" },
 });
