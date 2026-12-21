@@ -20,6 +20,8 @@ type SpaceProps = {
   } | null;
   timestamp?: Date | null;
   handleHowClose: () => void;
+  closeError?: string | null;
+  closeLoading?: boolean;
 };
 
 export default function Body({
@@ -29,6 +31,8 @@ export default function Body({
   position,
   timestamp,
   handleHowClose,
+  closeError,
+  closeLoading = false,
 }: SpaceProps) {
   const formattedCoords = position
     ? `Lat: ${parseFloat(position.latitude).toFixed(4)} | Lon: ${parseFloat(
@@ -72,12 +76,16 @@ export default function Body({
           </View>
         </View>
 
+        {closeError && <Text style={styles.closeError}>{closeError}</Text>}
         <TouchableOpacity
           style={styles.button}
           activeOpacity={0.8}
           onPress={handleHowClose}
+          disabled={closeLoading}
         >
-          <Text style={styles.buttonText}>How Close to Me?</Text>
+          <Text style={styles.buttonText}>
+            {closeLoading ? "Finding you..." : "How Close to Me?"}
+          </Text>
         </TouchableOpacity>
       </BlurView>
     </View>
@@ -149,6 +157,16 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   errorText: { color: "#ffb3b3", marginTop: 8, fontFamily: "SpaceMono-Bold" },
+  closeError: {
+    color: "#ffffffff",
+    backgroundColor: "rgba(0, 0, 0, 0.7)",
+    borderRadius: 10,
+    overflow: "hidden",
+    padding: 10,
+    fontSize: 13,
+    textAlign: "center",
+    fontFamily: "SpaceMono-Regular",
+  },
   shadowContainer: {
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },

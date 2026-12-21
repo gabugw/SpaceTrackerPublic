@@ -7,7 +7,6 @@ import {
   Image,
 } from "react-native";
 import { Link } from "expo-router";
-import { useFonts } from "expo-font";
 import { PLANETS } from "../constants/planets";
 import { BlurView } from "expo-blur";
 
@@ -22,15 +21,6 @@ function getPlanetOfTheDay() {
 
 export default function Landing() {
   const planet = getPlanetOfTheDay();
-
-  const [fontsLoaded] = useFonts({
-    "SpaceMono-Regular": require("../assets/fonts/SpaceMono-Regular.ttf"),
-    "SpaceMono-Bold": require("../assets/fonts/SpaceMono-Bold.ttf"),
-    "SpaceMono-BoldItalic": require("../assets/fonts/SpaceMono-BoldItalic.ttf"),
-    "SpaceMono-Italic": require("../assets/fonts/SpaceMono-Italic.ttf"),
-  });
-
-  if (!fontsLoaded) return null; // avoid iOS crashes
 
   return (
     <ImageBackground

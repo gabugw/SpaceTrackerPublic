@@ -7,74 +7,29 @@ import {
   ScrollView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Constants from "expo-constants";
 import * as Location from "expo-location";
 import * as Haptics from "expo-haptics";
-import { useFonts } from "expo-font";
 
-import {
-  QueryClient,
-  QueryClientProvider,
-  useQuery,
-} from "@tanstack/react-query";
 import Header from "../../components/Header";
 import Body from "../../components/Body";
-
-// ------------------ Types ------------------
-type ISSPosition = {
-  latitude: string;
-  longitude: string;
-};
-type ISSNowResponse = {
-  message: string;
-  timestamp: number;
-  iss_position: ISSPosition;
-};
-
-// ------------------ API Helpers ------------------
-async function fetchISSNow(): Promise<ISSNowResponse> {
-  const res = await fetch("http://api.open-notify.org/iss-now.json");
-  if (!res.ok) throw new Error("Failed to fetch ISS position");
-  return res.json();
-}
-
-const queryClient = new QueryClient();
-
-// ------------------ Hooks ------------------
-function useISSPosition(pollIntervalMs = 5000) {
-  return useQuery<ISSNowResponse>({
-    queryKey: ["iss-now"],
-    queryFn: fetchISSNow,
-    refetchInterval: pollIntervalMs,
-    retry: 1,
-    staleTime: 2000,
-  });
-}
+import { useISSPosition } from "../../hooks/useISSPosition";
+import { milesBetween } from "../../utils/orbit";
 
 // ------------------ Main App ------------------
 export default function App() {
-  const [fontsLoaded] = useFonts({
-    "SpaceMono-Regular": require("../../assets/fonts/SpaceMono-Regular.ttf"),
-    "SpaceMono-Bold": require("../../assets/fonts/SpaceMono-Bold.ttf"),
-    "SpaceMono-BoldItalic": require("../../assets/fonts/SpaceMono-BoldItalic.ttf"),
-    "SpaceMono-Italic": require("../../assets/fonts/SpaceMono-Italic.ttf"),
-  });
-
   return (
-    <QueryClientProvider client={queryClient}>
-      <ImageBackground
-        source={require("../../assets/ssi.jpg")}
-        resizeMode="cover"
-        style={styles.image}
-      >
-        <SafeAreaView style={styles.container}>
-          <ScrollView>
-            <Header />
-            <Main />
-          </ScrollView>
-        </SafeAreaView>
-      </ImageBackground>
-    </QueryClientProvider>
+    <ImageBackground
+      source={require("../../assets/ssi.jpg")}
+      resizeMode="cover"
+      style={styles.image}
+    >
+      <SafeAreaView style={styles.container}>
+        <ScrollView>
+          <Header />
+          <Main />
+        </ScrollView>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
@@ -98,7 +53,9 @@ const Main: React.FC = () => {
 
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
-        setCloseError("Location permission denied.");
+        setCloseError(
+          "Location is off. Allow it in Settings to see how close the ISS is."
+        );
         return;
       }
 
@@ -109,7 +66,10 @@ const Main: React.FC = () => {
       if (position) {
         const issLat = parseFloat(position.latitude);
         const issLon = parseFloat(position.longitude);
-        const distance = haversine(userLat, userLon, issLat, issLon);
+        const distance = milesBetween(
+          { lat: userLat, lon: userLon },
+          { lat: issLat, lon: issLon }
+        );
 
         alert(`🛰️ ISS is ${distance.toFixed(0)} miles away from you!`);
       } else {
@@ -131,28 +91,17 @@ const Main: React.FC = () => {
         position={position}
         timestamp={timestamp}
         handleHowClose={handleHowClose}
+        closeError={closeError}
+        closeLoading={closeLoading}
       />
     </View>
   );
 };
 
-function haversine(lat1: number, lon1: number, lat2: number, lon2: number) {
-  const R = 3959; // Earth radius in miles
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
 // ------------------ Styles ------------------
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: Constants.statusBarHeight || 20,
   },
 
   main: { flex: 1, padding: 16 },
