@@ -24,8 +24,8 @@ Your location is only requested when you tap a button that needs it. Your profil
 You need [Node.js](https://nodejs.org) and either the iOS Simulator, an Android emulator, or a phone with a version of [Expo Go](https://expo.dev/go) that supports SDK 54.
 
 ```bash
-git clone https://github.com/gabugw/Space-Tracker.git
-cd Space-Tracker
+git clone https://github.com/gabugw/SpaceTrackerPublic.git
+cd SpaceTrackerPublic
 npm install
 npm start
 ```
