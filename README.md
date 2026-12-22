@@ -1,8 +1,7 @@
 # Space Tracker
 
-See where the International Space Station is right now, and how far it is from you.
-
-Space Tracker is a mobile app built with React Native and Expo. It turns live ISS coordinates into something personal: a distance, a path across the world, and a line from you to the station.
+Check out Space Tracker!
+Space Tracker is a mobile app built with React Native and Expo. The app is a fun visualization of International Space Station data.
 
 <p>
   <img src="docs/home.jpg" width="240" alt="Opening screen showing Mars as Planet of the Day" />
@@ -54,7 +53,7 @@ assets/       Images and fonts
 
 ## Built with
 
-React Native, Expo, TypeScript, Expo Router, React Query
+React Native, Expo, TypeScript, Expo Router, React Query, & LLM assistance
 
 ## Known limits
 
