@@ -11,11 +11,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import WorldMap from "../../components/WorldMap";
 import { useISSPosition } from "../../hooks/useISSPosition";
 import { useISSDistance } from "../../hooks/useISSDistance";
+import { useProfile } from "../../hooks/useProfile";
 import { useUserLocation } from "../../hooks/useUserLocation";
+import { formatMiles } from "../../utils/units";
 
 export default function MapScreen() {
   const { data, isLoading, isError } = useISSPosition();
   const { user, locating, locationError, findUser } = useUserLocation();
+  const { units } = useProfile();
   const miles = useISSDistance(data, user);
 
   const iss = data && {
@@ -59,7 +62,7 @@ export default function MapScreen() {
           <Text style={styles.distance}>
             {miles === null
               ? "Working out the distance..."
-              : `${miles.toLocaleString()} miles from you`}
+              : `${formatMiles(miles, units)} from you`}
           </Text>
         ) : (
           <Pressable

@@ -15,6 +15,12 @@ import { useRouter } from "expo-router";
 import PlanetPicture from "../components/PlanetPicture";
 import { PLANETS } from "../constants/planets";
 import { updateProfile, useProfile } from "../hooks/useProfile";
+import { Units } from "../utils/units";
+
+const UNIT_OPTIONS: { value: Units; label: string }[] = [
+  { value: "miles", label: "Miles" },
+  { value: "km", label: "Kilometers" },
+];
 
 export default function EditProfileScreen() {
   const router = useRouter();
@@ -22,12 +28,13 @@ export default function EditProfileScreen() {
   // Changes stay on this page until Save is tapped
   const [name, setName] = useState(profile.name);
   const [favoritePlanet, setFavoritePlanet] = useState(profile.favoritePlanet);
+  const [units, setUnits] = useState(profile.units);
 
   const close = () =>
     router.canGoBack() ? router.back() : router.replace("/(tabs)/profile");
 
   function save() {
-    updateProfile({ name: name.trim(), favoritePlanet });
+    updateProfile({ name: name.trim(), favoritePlanet, units });
     close();
   }
 
@@ -98,6 +105,33 @@ export default function EditProfileScreen() {
                       ]}
                     >
                       {p.name}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.label}>Show distances in</Text>
+            <View style={styles.chips}>
+              {UNIT_OPTIONS.map((option) => {
+                const selected = option.value === units;
+                return (
+                  <Pressable
+                    key={option.value}
+                    style={[styles.chip, selected && styles.chipSelected]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected }}
+                    onPress={() => setUnits(option.value)}
+                  >
+                    <Text
+                      style={[
+                        styles.chipText,
+                        selected && styles.chipTextSelected,
+                      ]}
+                    >
+                      {option.label}
                     </Text>
                   </Pressable>
                 );

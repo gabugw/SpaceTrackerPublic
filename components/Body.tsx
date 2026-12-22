@@ -15,7 +15,7 @@ type SpaceProps = {
   isError: boolean;
   position?: { latitude: string; longitude: string };
   timestamp?: Date;
-  miles: number | null;
+  distance: string | null; // such as "4,013 miles"
   hasUser: boolean;
   locating: boolean;
   locationError: string | null;
@@ -28,15 +28,13 @@ export default function Body({
   isError,
   position,
   timestamp,
-  miles,
+  distance,
   hasUser,
   locating,
   locationError,
   onHowClose,
   onOpenMap,
 }: SpaceProps) {
-  const distance = miles === null ? null : `${miles.toLocaleString()} miles`;
-
   return (
     <View style={styles.shadow}>
       <BlurView intensity={30} tint="dark" style={styles.card}>

@@ -14,12 +14,15 @@ import Header from "../../components/Header";
 import Body from "../../components/Body";
 import { useISSPosition } from "../../hooks/useISSPosition";
 import { useISSDistance } from "../../hooks/useISSDistance";
+import { useProfile } from "../../hooks/useProfile";
 import { useUserLocation } from "../../hooks/useUserLocation";
+import { formatMiles } from "../../utils/units";
 
 export default function LiveScreen() {
   const router = useRouter();
   const { data, isLoading, isError } = useISSPosition();
   const { user, locating, locationError, findUser } = useUserLocation();
+  const { units } = useProfile();
   const miles = useISSDistance(data, user);
 
   function handleHowClose() {
@@ -45,7 +48,7 @@ export default function LiveScreen() {
               isError={isError}
               position={data?.iss_position}
               timestamp={data ? new Date(data.timestamp * 1000) : undefined}
-              miles={miles}
+              distance={miles === null ? null : formatMiles(miles, units)}
               hasUser={user !== null}
               locating={locating}
               locationError={locationError}

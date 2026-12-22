@@ -6,6 +6,7 @@ import { useRouter } from "expo-router";
 import PlanetPicture from "../../components/PlanetPicture";
 import { PLANETS } from "../../constants/planets";
 import { useProfile } from "../../hooks/useProfile";
+import { formatKm, formatMiles } from "../../utils/units";
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -37,7 +38,7 @@ export default function ProfileScreen() {
           ) : (
             <>
               <Text style={styles.record}>
-                {profile.closestMiles.toLocaleString()} miles
+                {formatMiles(profile.closestMiles, profile.units)}
               </Text>
               {profile.closestAt !== null && (
                 <Text style={styles.body}>
@@ -53,7 +54,9 @@ export default function ProfileScreen() {
           <Text style={styles.label}>Favorite planet</Text>
           <Text style={styles.planetName}>{planet.name}</Text>
           <Text style={styles.body}>{planet.description}</Text>
-          <Text style={styles.body}>Radius: {planet.radius}</Text>
+          <Text style={styles.body}>
+            Radius: {formatKm(planet.radiusKm, profile.units)}
+          </Text>
         </View>
       </ScrollView>
     </SafeAreaView>

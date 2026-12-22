@@ -1,9 +1,11 @@
 import { File, Paths } from "expo-file-system";
 import { createStore } from "../utils/store";
+import { Units } from "../utils/units";
 
 export type Profile = {
   name: string;
   favoritePlanet: string;
+  units: Units;
   closestMiles: number | null;
   closestAt: number | null; // time in milliseconds
 };
@@ -11,6 +13,7 @@ export type Profile = {
 const EMPTY: Profile = {
   name: "",
   favoritePlanet: "Earth",
+  units: "miles",
   closestMiles: null,
   closestAt: null,
 };
