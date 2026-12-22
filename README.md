@@ -38,7 +38,7 @@ Then press `i` for iOS or `a` for Android, or scan the QR code with your phone.
 - **Distance:** measured over the ground with the haversine formula. It does not include the height of the ISS.
 - **Map:** the world is drawn twice, side by side, so the map keeps scrolling smoothly across the date line.
 
-* The data feed sometimes returns a position thousands of miles off. The app ignores a jump the ISS could not have made, unless the next reading agrees with it. In one check against live readings, it was 36 miles off after 18 minutes.
+`*` The data feed sometimes returns a position thousands of miles off. The app ignores a jump the ISS could not have made, unless the next reading agrees with it. In one check against live readings, it was 36 miles off after 18 minutes.
 
 ## Project structure
 
