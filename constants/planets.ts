@@ -46,13 +46,13 @@ export const PLANETS = [
     fact: "Uranus rotates on its side, unlike any other planet.",
     radius: "25,362 km",
     description: "An ice giant with a unique tilt.",
-    // image: require("../assets/planets/uranus.png"),
+    image: require("../assets/planets/uranus.png"),
   },
   {
     name: "Neptune",
     fact: "Neptune has the strongest winds in the solar system.",
     radius: "24,622 km",
     description: "Cold, dark, and very far from the Sun.",
-    // image: require("../assets/planets/neptune.png"),
+    image: require("../assets/planets/neptune.png"),
   },
 ];
