@@ -71,7 +71,11 @@ React Native, Expo, TypeScript, Expo Router, React Query
 
 ## Credits
 
+- Background artwork and image editing: [gabugw](https://github.com/gabugw)
+- Planet and space station photos: [NASA](https://www.nasa.gov), edited by gabugw
 - ISS position: [Open Notify](http://open-notify.org)
 - Map outline: [Natural Earth](https://www.naturalearthdata.com), through [world-atlas](https://github.com/topojson/world-atlas)
 - Font: [Space Mono](https://github.com/googlefonts/spacemono), under the SIL Open Font License
 - Icons: [Ionicons](https://ionic.io/ionicons)
+
+This is a personal project and is not affiliated with or endorsed by NASA.
