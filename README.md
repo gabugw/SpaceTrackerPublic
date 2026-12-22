@@ -34,10 +34,11 @@ Then press `i` for iOS or `a` for Android, or scan the QR code with your phone.
 ## How it works
 
 - **Live data:** [React Query](https://tanstack.com/query) asks for a new position every 5 seconds, and only for the tab you are looking at.
-- **Bad readings:** the data feed sometimes returns a position thousands of miles off. The app ignores a jump the ISS could not have made, unless the next reading agrees with it.
-- **Orbit path:** the path is calculated from the current position, the direction of travel, the tilt of the orbit, and the Earth turning underneath. In one check against live readings, it was 36 miles off after 18 minutes.
+- **Orbit path:** the path is calculated from the current position, the direction of travel, the tilt of the orbit, and the Earth turning underneath. 
 - **Distance:** measured over the ground with the haversine formula. It does not include the height of the ISS.
 - **Map:** the world is drawn twice, side by side, so the map keeps scrolling smoothly across the date line.
+
+* The data feed sometimes returns a position thousands of miles off. The app ignores a jump the ISS could not have made, unless the next reading agrees with it. In one check against live readings, it was 36 miles off after 18 minutes.
 
 ## Project structure
 
