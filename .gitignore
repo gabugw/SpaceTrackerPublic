@@ -1,0 +1,14 @@
+# Packages (run "npm install" to get them)
+node_modules/
+
+# Expo
+.expo/
+dist/
+expo-env.d.ts
+
+# Private settings
+.env
+.env.*
+
+# macOS
+.DS_Store

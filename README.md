@@ -27,12 +27,11 @@ You need [Node.js](https://nodejs.org) and either the iOS Simulator, an Android 
 ```bash
 git clone https://github.com/gabugw/Space-Tracker.git
 cd Space-Tracker
+npm install
 npm start
 ```
 
 Then press `i` for iOS or `a` for Android, or scan the QR code with your phone.
-
-The packages are included in this repository, so you can skip `npm install`. It currently stops on a version conflict between `react` and `react-dom`.
 
 ## How it works
 
