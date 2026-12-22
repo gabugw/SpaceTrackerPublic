@@ -1,6 +1,5 @@
 # Space Tracker
 
-Check out Space Tracker!
 Space Tracker is a mobile app built with React Native and Expo. The app is a fun visualization of International Space Station data.
 
 <p>
